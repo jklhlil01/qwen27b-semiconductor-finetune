@@ -1,0 +1,77 @@
+{
+  "project_name": "semi-rag-qwen38-27b",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "hf_username": "jklhlil",
+  "hf_repos": {
+    "workspace_dataset": "jklhlil/semi-rag-qwen38-27b-workspace",
+    "adapters_model": "jklhlil/semi-rag-qwen38-27b-adapters",
+    "nvfp4_model": "jklhlil/semi-rag-qwen38-27b-nvfp4",
+    "fp8_model": "jklhlil/semi-rag-qwen38-27b-fp8"
+  },
+  "cu_rate_per_hour_default": 7.5,
+  "context": {
+    "cutoff_len": 6144,
+    "eval_max_tokens": 1024,
+    "dpo_sample_max_tokens": 640,
+    "enable_thinking": false
+  },
+  "sft": {
+    "val_size": 200,
+    "val_domain_count": 170,
+    "val_general_count": 30,
+    "seed": 42,
+    "lora_rank": 32,
+    "lora_alpha": 64,
+    "lora_dropout": 0.05,
+    "use_rslora": true,
+    "target_modules": "all-linear",
+    "freeze_vit": true,
+    "freeze_aligner": true,
+    "learning_rate": 4e-5,
+    "num_train_epochs": 2.5,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "smoke_max_steps": 12
+  },
+  "dpo": {
+    "target_pairs": 1200,
+    "val_ratio": 0.05,
+    "seed": 42,
+    "beta": 0.1,
+    "rpo_alpha": 0.1,
+    "learning_rate": 5e-6,
+    "num_train_epochs": 1.5,
+    "lora_rank": 32,
+    "lora_alpha": 64,
+    "lora_dropout": 0.05,
+    "use_rslora": true,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "warmup_ratio": 0.05,
+    "smoke_max_steps": 10,
+    "sample_temperature": 0.75,
+    "sample_top_p": 0.9,
+    "sample_repetition_penalty": 1.05,
+    "sample_min_p": 0.05
+  },
+  "quantization": {
+    "ignore_layers": [
+      "lm_head",
+      "re:.*linear_attn.*",
+      "re:.*embed_tokens$",
+      "re:.*visual.*"
+    ],
+    "nvfp4_scheme": "NVFP4",
+    "fp8_scheme": "FP8_DYNAMIC",
+    "calib_samples": 128,
+    "regression_samples": 10
+  },
+  "benchmark": {
+    "concurrencies": [1, 4, 8, 16, 32],
+    "warmup_requests": 8,
+    "max_model_len": 8192
+  }
+}

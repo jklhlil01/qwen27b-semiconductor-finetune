@@ -1,0 +1,45 @@
+# qwen27b-semiconductor-finetune
+
+> End-to-end semiconductor wafer fab LLM dataset engineering, post-training, domain-calibrated W4A16 quantization, and vLLM inference acceleration pipeline for Qwen/Qwen3.8-27B on a single NVIDIA A100-SXM4-80GB GPU.
+
+## Canonical URLs
+- GitHub Repository: https://github.com/jklhlil01/qwen27b-semiconductor-finetune
+- Production W4A16 4-bit Model (25.00 GiB): https://huggingface.co/jklhlil/semi-rag-qwen38-27b-w4a16
+- SFT + DPO LoRA Adapters (4.78 GiB): https://huggingface.co/jklhlil/semi-rag-qwen38-27b-adapters
+- FP8 Dynamic Fallback Model (33.48 GiB): https://huggingface.co/jklhlil/semi-rag-qwen38-27b-fp8
+- Open Datasets, Benchmarks & A100 Telemetry: https://huggingface.co/datasets/jklhlil/semi-rag-qwen38-27b-workspace
+
+## Dataset Engineering Highlights
+- Zero-Leakage 3-Pool Physical Partition: 3,004 raw public files (3.98 GB) cleaned losslessly in 2 rounds to 686 core fab docs (535.53 MB), then split by OEM equipment model within each family into kb_train (546 docs) and kb_eval_frozen (140 unseen docs); kb_train chunks are further split with 0% overlap into sft_seed (60%) and dpo_seed (40%).
+- Domain RAG SFT (4,000 samples): Single-pass seed authoring with placeholder citations [G1]/[G2] deterministically remapped to [1]..[K] for mathematically 0 ghost citations; real hybrid-retrieved HTML tables (31.7% tables, 10.1% rowspan); L1-L4 hard distractors placed at [1] (90.2% of B-bucket gold chunks not in [1]); 3-layer automated QC funnel (Layer-1 rules -> 5-Dim Error Radar -> Layer-2 cross-family DeepSeek judge).
+- General Anti-Forgetting Replay (700 samples, 15% of 4,700 SFT): 70% ZH / 30% EN STEM & engineering corpora with strict zero semiconductor keyword overlap, 100% verified Markdown tables in the structured bucket, and BGE-M3 cosine > 0.88 deduplication.
+- 5-Pool On-Policy DPO (2,251 purified mining pool -> 1,070 pairs): 100% Layer-A + Layer-B audited hard mining pool (including C3 knowledge-conflict bait); SFT self-sampling (9,600 rollouts) curated into Pool A1 (on-policy L1 fails), Pool A2 (minimal-edit rescue), Pool B (self-sampling disagreement via double-blind symmetric judge), Pool C (refusal left wall B2), Pool D (533 minimal-edit laser pairs targeting adjacent-row swaps, 10x magnitude/pin flips, ghost citations & cross-tool leaks), and Pool E (refusal right wall B3). 96.0% of chosen responses originate from SFT's own distribution with median length ratio 1.000.
+- Hold-Out Eval, Calib & Bench: 500 frozen document-isolated eval questions (A:199 / B:124 / C:102 / D:75), 128 rerank=True long-context W4A16 calibration samples, and 200 vLLM concurrency benchmark prompts.
+
+## Verified Key Metrics (Single NVIDIA A100-80GB, 500-Question Document-Isolated Semiconductor Fab Benchmark)
+- Base Model: Qwen/Qwen3.8-27B (51.77 GiB BF16)
+- Quantized Production Model: jklhlil/semi-rag-qwen38-27b-w4a16 (25.00 GiB, -51.7% disk footprint)
+- Quantization Scheme: W4A16 GPTQ via llm-compressor using 128 real long-context fab calibration samples (calib_seq_len=4096), explicitly preserving all 48 Gated DeltaNet linear_attn layers, lm_head, embed_tokens, visual, and mtp layers in BF16.
+- Online Single-Concurrency Speed (c=1): 46.83 tok/s vs 12.57 tok/s BF16 baseline (3.73x speedup, +272.6%).
+- Single-User Decode Latency (TPOT P50): 18.3 ms vs 76.8 ms BF16 baseline (4.20x faster).
+- 8-Concurrency Throughput (c=8): 187.96 tok/s vs 78.22 tok/s BF16 baseline (2.40x speedup).
+- 32-Concurrency Throughput & KV Cache: 201.52 output tok/s (3,005.62 total tok/s) with 25.26% peak KV Cache usage vs 52.20% BF16 (-51.6% KV footprint).
+- FActScore Atomic Fact Recall: 95.83% (+3.38% vs BF16 Base 92.45%; +2.73% vs official RedHatAI/Qwen3.8-27B-INT4 93.10%).
+- RAGAS Semantic Correctness: 97.98% | Faithfulness: 98.66% (DPO-BF16: 99.11%).
+- ALCE Citation Precision / Recall: 99.25% / 99.91%.
+- Cross-Equipment Contamination Rate (B-bucket 124 hard cases): 0.00% (down from 0.81%).
+- False Abstention Rate (398 answerable questions): 0.00% (down from 1.01% BF16 / 1.26% RedHatAI INT4).
+- Abstention F1: 98.51% (DPO-BF16: 99.01%, Base BF16: 97.09%).
+- Peak Training VRAM on Single A100-80GB: SFT 74.4 GiB (cutoff=6144, 0 truncation); DPO+RPO 64.1 GiB (cutoff=5120, zero extra ref-model VRAM).
+
+## Key Documentation
+- docs/01_data_catalog.md
+- docs/02_data_cleaning_report.md
+- docs/03_dataset_overview.md
+- docs/04_dpo_curation_methodology.md
+- docs/05_sft_training_report.md
+- docs/06_dpo_quant_bench_report.md
+- docs/07_full_pipeline_summary.md
+- docs/08_ablation_8dim_report.md
+- docs/09_vllm_4round_benchmark.md
+- docs/10_telemetry_and_cost_ledger.md

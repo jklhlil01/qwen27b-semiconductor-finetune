@@ -1,0 +1,368 @@
+{
+  "generated_at": "2026-12-17 20:09:52",
+  "rescued_total_count": 37,
+  "rescued_total_mb": 91.24,
+  "rescued_by_group": {
+    "fdc_pdm_yield_surveys": {
+      "count": 25,
+      "size_mb": 62.0
+    },
+    "smartfab_2026_arxiv": {
+      "count": 7,
+      "size_mb": 9.65
+    },
+    "zh_industry_overview": {
+      "count": 5,
+      "size_mb": 19.58
+    }
+  },
+  "archived_r2_total_count": 313,
+  "archived_r2_total_mb": 133.62,
+  "archived_r2_by_category": {
+    "duplicate_conflicting_university_sop": {
+      "count": 30,
+      "size_mb": 31.35,
+      "reason": "多校同机型重复 SOP（存在参数/步骤冲突，每类已保留最全 1-2 份权威代表）",
+      "samples": [
+        "02_fab_sops_and_processes/cmp_pvd_metrology/Utah_Denton_Sputter_PVD_SOP.pdf",
+        "02_fab_sops_and_processes/cmp_pvd_metrology/Utah_Gaertner_L117_Ellipsometer_SOP.pdf",
+        "02_fab_sops_and_processes/expanded_sops/cvd_ald_oxidation/Harvard_CNS_Savannah_ALD_SOP.pdf",
+        "02_fab_sops_and_processes/expanded_sops/cvd_ald_oxidation/UCI_INRF_Cambridge_ALD_SOP.pdf",
+        "02_fab_sops_and_processes/expanded_sops/cvd_ald_oxidation/Utah_MarkIV_Oxidation_Furnace_SOP.pdf"
+      ]
+    },
+    "nist_lab_annual_reports": {
+      "count": 17,
+      "size_mb": 53.93,
+      "reason": "国家实验室项目年报与标样科研报告，无具体机台型号与排障规范",
+      "samples": [
+        "01_oem_manuals/semi_cim_sematech/ISMI_SEMATECH_06124825A_Environmental_Characterization_Semiconductor_Equipment.pdf",
+        "01_oem_manuals/semi_cim_sematech/NBS_SP_400_64_Resistivity_Dopant_Density_Silicon_Wafer.pdf",
+        "01_oem_manuals/semi_cim_sematech/NISTIR_5851_National_Semiconductor_Metrology_Program_Portfolio.pdf",
+        "01_oem_manuals/semi_cim_sematech/NISTIR_6498_SEM_Sentinel_CD_SEM_Performance_Measurement.pdf",
+        "01_oem_manuals/semi_cim_sematech/NISTIR_6884_Silicon_Microelectronics_Programs_at_NIST.pdf"
+      ]
+    },
+    "non_fab_microscope_or_tcad": {
+      "count": 2,
+      "size_mb": 48.18,
+      "reason": "非晶圆厂量产机台（通用显微镜/TCAD仿真软件）",
+      "samples": [
+        "02_fab_sops_and_processes/expanded_sops/metrology/Utah_Keyence_VHX5000_Optical_Inspection_Manual.pdf",
+        "02_fab_sops_and_processes/expanded_sops/rta_implant_thermal/Stanford_TSUPREM4_IonImplant_Process_Manual.pdf"
+      ]
+    },
+    "non_ragflow_agent_fragments": {
+      "count": 231,
+      "size_mb": 0.1,
+      "reason": "新方案取消多步工具调用 Agent，无手册结构的日志/邮件/YAML 碎片移至归档区",
+      "samples": [
+        "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/fab-aurora/01-shift-request.eml",
+        "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/fab-aurora/02-lot-traveler.csv",
+        "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/fab-aurora/03-genealogy.json",
+        "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/fab-aurora/04-route-card.yaml",
+        "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/fab-aurora/05-process-history.csv"
+      ]
+    },
+    "short_stub_markdown_lt1kb": {
+      "count": 21,
+      "size_mb": 0.02,
+      "reason": "小于 1KB 的纯目录占位/极短概览页，信息密度过低",
+      "samples": [
+        "05_fab_wikis_markdown/cleanroom_process_md/byu_cleanroom_Gowning.md",
+        "05_fab_wikis_markdown/cleanroom_process_md/byu_cleanroom_Photolithography_Chemicals_and_Materials.md",
+        "05_fab_wikis_markdown/cleanroom_process_md/byu_cleanroom_Thin_Film_Evaporation.md",
+        "05_fab_wikis_markdown/cleanroom_process_md/halbleiter_Applications_Outlook.md",
+        "05_fab_wikis_markdown/cleanroom_process_md/halbleiter_Burn-in_and_HTOL_Testing.md"
+      ]
+    },
+    "ucsb_duplicate_drafts_misc": {
+      "count": 12,
+      "size_mb": 0.03,
+      "reason": "重复刻蚀实验草稿、蜡粘片或相机指南等非核心机台文档",
+      "samples": [
+        "05_fab_wikis_markdown/ucsb_nanofab_wiki/Logitech_WBS7_-_Procedure_for_Wax_Mounting_with_Spin-On_Crystalbond.md",
+        "05_fab_wikis_markdown/ucsb_nanofab_wiki/Logitech_WBS7_-_Procedure_for_Wax_Mounting_with_bulk_Crystalbond_Stick.md",
+        "05_fab_wikis_markdown/ucsb_nanofab_wiki/Measurements_and_Imaging_with_Amscope_Camera_-_Quickstart_Usage_Guide.md",
+        "05_fab_wikis_markdown/ucsb_nanofab_wiki/SiO2_Etching_Test_using_CF4_CHF3.md",
+        "05_fab_wikis_markdown/ucsb_nanofab_wiki/Test_Data_of_Etching_SiO2_with_CHF3_CF4-Florine_ICP_Etcher.md"
+      ]
+    }
+  },
+  "final_summary": {
+    "total_files": 686,
+    "total_mb": 535.53,
+    "pdf_count": 152,
+    "pdf_mb": 513.66,
+    "large_pdfs_gt10mb_count": 11,
+    "validation_issues_count": 0,
+    "by_split": {
+      "kb_eval_frozen": {
+        "count": 140,
+        "size_mb": 125.99
+      },
+      "kb_train": {
+        "count": 546,
+        "size_mb": 409.54
+      }
+    },
+    "by_anchor_type": {
+      "page_num": 156,
+      "section_heading": 528,
+      "sheet_row": 2
+    },
+    "by_top_dir": {
+      "01_oem_manuals": {
+        "count": 61,
+        "size_mb": 242.11,
+        "exts": {
+          ".pdf": 61
+        }
+      },
+      "02_fab_sops_and_processes": {
+        "count": 42,
+        "size_mb": 59.55,
+        "exts": {
+          ".pdf": 42
+        }
+      },
+      "03_smartfab_fdc_yield_papers": {
+        "count": 32,
+        "size_mb": 71.66,
+        "exts": {
+          ".pdf": 32
+        }
+      },
+      "05_fab_wikis_markdown": {
+        "count": 437,
+        "size_mb": 2.22,
+        "exts": {
+          ".md": 437
+        }
+      },
+      "06_chinese_fab_knowledge": {
+        "count": 17,
+        "size_mb": 140.34,
+        "exts": {
+          ".pdf": 17
+        }
+      },
+      "08_office_web_tabular_formats": {
+        "count": 97,
+        "size_mb": 19.65,
+        "exts": {
+          ".xlsx": 2,
+          ".html": 85,
+          ".json": 1,
+          ".ppt": 1,
+          ".pptx": 3,
+          ".docx": 5
+        }
+      }
+    },
+    "by_doc_type": {
+      "bilingual_wiki_html": {
+        "count": 85,
+        "size_mb": 19.13,
+        "kb_train": 68,
+        "kb_eval_frozen": 17
+      },
+      "equipment_sop": {
+        "count": 42,
+        "size_mb": 59.55,
+        "kb_train": 34,
+        "kb_eval_frozen": 8
+      },
+      "fab_docx": {
+        "count": 5,
+        "size_mb": 0.01,
+        "kb_train": 4,
+        "kb_eval_frozen": 1
+      },
+      "oem_manual": {
+        "count": 47,
+        "size_mb": 201.21,
+        "kb_train": 33,
+        "kb_eval_frozen": 14
+      },
+      "operational_excel": {
+        "count": 2,
+        "size_mb": 0.01,
+        "kb_train": 2,
+        "kb_eval_frozen": 0
+      },
+      "process_textbook_md": {
+        "count": 213,
+        "size_mb": 1.13,
+        "kb_train": 170,
+        "kb_eval_frozen": 43
+      },
+      "secs_gem_schema": {
+        "count": 1,
+        "size_mb": 0.0,
+        "kb_train": 1,
+        "kb_eval_frozen": 0
+      },
+      "semi_standard": {
+        "count": 14,
+        "size_mb": 40.9,
+        "kb_train": 12,
+        "kb_eval_frozen": 2
+      },
+      "smartfab_paper": {
+        "count": 32,
+        "size_mb": 71.66,
+        "kb_train": 26,
+        "kb_eval_frozen": 6
+      },
+      "tool_wiki_md": {
+        "count": 224,
+        "size_mb": 1.1,
+        "kb_train": 179,
+        "kb_eval_frozen": 45
+      },
+      "training_pptx": {
+        "count": 4,
+        "size_mb": 0.49,
+        "kb_train": 3,
+        "kb_eval_frozen": 1
+      },
+      "zh_engineering_pdf": {
+        "count": 12,
+        "size_mb": 120.76,
+        "kb_train": 10,
+        "kb_eval_frozen": 2
+      },
+      "zh_industry_overview": {
+        "count": 5,
+        "size_mb": 19.58,
+        "kb_train": 4,
+        "kb_eval_frozen": 1
+      }
+    }
+  },
+  "large_pdfs_for_toc_split": [
+    {
+      "rel_path": "01_oem_manuals/expanded_oem/Keithley_4200_SCS_Reference_Manual.pdf",
+      "size_mb": 37.9,
+      "doc_type": "oem_manual",
+      "split": "kb_train"
+    },
+    {
+      "rel_path": "06_chinese_fab_knowledge/zh_fab_pdfs/01_HIT_微电子制造科学原理与工程技术讲义.pdf",
+      "size_mb": 32.62,
+      "doc_type": "zh_engineering_pdf",
+      "split": "kb_eval_frozen"
+    },
+    {
+      "rel_path": "06_chinese_fab_knowledge/zh_fab_pdfs/02_中科院半导体所_图解半导体制造工艺教程.pdf",
+      "size_mb": 30.87,
+      "doc_type": "zh_engineering_pdf",
+      "split": "kb_train"
+    },
+    {
+      "rel_path": "01_oem_manuals/expanded_oem/Brooks_CTI_8200_Cryopump_Compressor_Manual.pdf",
+      "size_mb": 30.63,
+      "doc_type": "oem_manual",
+      "split": "kb_train"
+    },
+    {
+      "rel_path": "01_oem_manuals/expanded_oem/KLA_Tencor_P17_P7_Surface_Profiler_Manual.pdf",
+      "size_mb": 17.9,
+      "doc_type": "oem_manual",
+      "split": "kb_train"
+    },
+    {
+      "rel_path": "06_chinese_fab_knowledge/zh_fab_pdfs/03_中科大_半导体器件原理与工艺导论.pdf",
+      "size_mb": 14.73,
+      "doc_type": "zh_engineering_pdf",
+      "split": "kb_train"
+    },
+    {
+      "rel_path": "01_oem_manuals/expanded_oem/KLA_Tencor_AlphaStep_DSeries_User_Manual.pdf",
+      "size_mb": 11.85,
+      "doc_type": "oem_manual",
+      "split": "kb_eval_frozen"
+    },
+    {
+      "rel_path": "01_oem_manuals/semi_cim_sematech/Omron_NJ_Series_SECS_GEM_CPU_Units_Users_Manual_W528.pdf",
+      "size_mb": 11.22,
+      "doc_type": "semi_standard",
+      "split": "kb_train"
+    },
+    {
+      "rel_path": "02_fab_sops_and_processes/cmp_pvd_metrology/Utah_CMP_System_SOP.pdf",
+      "size_mb": 11.01,
+      "doc_type": "equipment_sop",
+      "split": "kb_train"
+    },
+    {
+      "rel_path": "06_chinese_fab_knowledge/zh_fab_pdfs/27_晶圆制造SPC统计过程控制与良率管理资料.pdf",
+      "size_mb": 10.77,
+      "doc_type": "zh_engineering_pdf",
+      "split": "kb_train"
+    },
+    {
+      "rel_path": "06_chinese_fab_knowledge/zh_fab_pdfs/28_半导体晶圆厂CIM与MES智能制造方案.pdf",
+      "size_mb": 10.53,
+      "doc_type": "zh_engineering_pdf",
+      "split": "kb_train"
+    }
+  ],
+  "validation_issues": [],
+  "pruned_empty_dirs": [
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/fab-aurora",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/fab-cascade",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/fab-delta",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/fab-ember",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/fab-foundry",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/fab-ion",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/fab-lattice",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/fab-meridian",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/fab-polaris",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/fab-summit",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-001",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-002",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-003",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-004",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-005",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-006",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-007",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-008",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-009",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-010",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-011",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-012",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-013",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-014",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-015",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-016",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-017",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-018",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-019",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-020",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-021",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-022",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-023",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-024",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-025",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-026",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-027",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-028",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-029",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-030",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-031",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-032",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-033",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-034",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-035",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-036",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-037",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-038",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks/semikongbench-039",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets/tasks",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100/assets",
+    "04_sft_and_eval_datasets/SamuelChien821__semikongbench-100",
+    "04_sft_and_eval_datasets"
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "generated_at": "2026-12-17 02:54:09",
+  "core_summary": {
+    "core_file_count": 962,
+    "core_total_bytes": 605981471,
+    "core_total_mb": 577.91,
+    "validation_issues_count": 0,
+    "by_top_dir": {
+      "01_oem_manuals": {
+        "count": 78,
+        "size_mb": 296.05,
+        "exts": {
+          ".pdf": 78
+        }
+      },
+      "02_fab_sops_and_processes": {
+        "count": 74,
+        "size_mb": 139.08,
+        "exts": {
+          ".pdf": 74
+        }
+      },
+      "04_sft_and_eval_datasets": {
+        "count": 231,
+        "size_mb": 0.1,
+        "exts": {
+          "(no_ext)": 1,
+          ".md": 51,
+          ".eml": 10,
+          ".csv": 50,
+          ".json": 79,
+          ".yaml": 20,
+          ".xlsx": 10,
+          ".log": 10
+        }
+      },
+      "05_fab_wikis_markdown": {
+        "count": 470,
+        "size_mb": 2.28,
+        "exts": {
+          ".md": 470
+        }
+      },
+      "06_chinese_fab_knowledge": {
+        "count": 12,
+        "size_mb": 120.76,
+        "exts": {
+          ".pdf": 12
+        }
+      },
+      "08_office_web_tabular_formats": {
+        "count": 97,
+        "size_mb": 19.65,
+        "exts": {
+          ".xlsx": 2,
+          ".html": 85,
+          ".json": 1,
+          ".ppt": 1,
+          ".pptx": 3,
+          ".docx": 5
+        }
+      }
+    },
+    "by_core_category": {
+      "agent_troubleshooting_benchmark": {
+        "count": 231,
+        "size_mb": 0.1
+      },
+      "cleanroom_equipment_sops": {
+        "count": 74,
+        "size_mb": 139.08
+      },
+      "cleanroom_process_textbook_md": {
+        "count": 234,
+        "size_mb": 1.15
+      },
+      "curated_en_semiconductor_html": {
+        "count": 54,
+        "size_mb": 12.48
+      },
+      "curated_zh_semiconductor_html": {
+        "count": 31,
+        "size_mb": 6.66
+      },
+      "fab_office_docx": {
+        "count": 5,
+        "size_mb": 0.01
+      },
+      "fab_operational_excel": {
+        "count": 2,
+        "size_mb": 0.01
+      },
+      "fab_training_pptx": {
+        "count": 4,
+        "size_mb": 0.49
+      },
+      "oem_manuals_and_semi_standards": {
+        "count": 78,
+        "size_mb": 296.05
+      },
+      "secs_gem_json_schema": {
+        "count": 1,
+        "size_mb": 0.0
+      },
+      "ucsb_tool_wiki_md": {
+        "count": 236,
+        "size_mb": 1.13
+      },
+      "zh_fab_engineering_pdfs": {
+        "count": 12,
+        "size_mb": 120.76
+      }
+    }
+  },
+  "archive_summary": {
+    "archived_file_count": 2042,
+    "archived_total_bytes": 3565167417,
+    "archived_total_mb": 3400.01,
+    "by_archive_category": {
+      "academic_papers_tier2": {
+        "count": 557,
+        "size_mb": 2064.18,
+        "reason": "学术论文库（2.06GB 占比过大且混有老旧/光伏等非晶圆厂论文，归档为 Tier-2 扩展区）",
+        "samples": [
+          "03_domain_textbooks_papers/_arxiv_manifest.json",
+          "03_domain_textbooks_papers/01_fdc_pdm_fault_diagnosis/2003_W26276179_Intelligent_shop_scheduling_for_semiconductor_manufactu.pdf",
+          "03_domain_textbooks_papers/01_fdc_pdm_fault_diagnosis/2012_W2336000173_Automatic_Control_and_Machine_Learning_for_Semiconducto.pdf",
+          "03_domain_textbooks_papers/01_fdc_pdm_fault_diagnosis/2013_W2217938338_An_Improved_Fault_Detection_Methodology_for_Semiconduct.pdf",
+          "03_domain_textbooks_papers/01_fdc_pdm_fault_diagnosis/2015_W4255500610_Predictive_Models_for_Equipment_Fault_Detection_in_the_.pdf"
+        ]
+      },
+      "arxiv_abstracts_tier2": {
+        "count": 1,
+        "size_mb": 2.11,
+        "reason": "arXiv 学术论文摘要集，归入 Tier-2 学术文献归档区",
+        "samples": [
+          "08_office_web_tabular_formats/json_structured/arXiv_Semiconductor_Fab_Papers_Metadata_Abstracts.jsonl"
+        ]
+      },
+      "duplicate_ucsb_html": {
+        "count": 109,
+        "size_mb": 3.22,
+        "reason": "与 05_fab_wikis_markdown/ucsb_nanofab_wiki 100% 重名重复（保留更干净的 Markdown 版）",
+        "samples": [
+          "08_office_web_tabular_formats/html_manuals/ucsb_cleanroom_html/ADT_7100_-_Initial_Setup_Before_Cutting.html",
+          "08_office_web_tabular_formats/html_manuals/ucsb_cleanroom_html/ADT_7100_-_Recovering_an_Old_Recipe_2019.html",
+          "08_office_web_tabular_formats/html_manuals/ucsb_cleanroom_html/ASML_5500_Choose_Marks_for_Prealignment.html",
+          "08_office_web_tabular_formats/html_manuals/ucsb_cleanroom_html/ASML_5500_Recovering_from_a_Typo_in_Reticle_ID.html",
+          "08_office_web_tabular_formats/html_manuals/ucsb_cleanroom_html/ASML_5500_Recovering_from_an_Error.html"
+        ]
+      },
+      "empty_or_shell_excel": {
+        "count": 1,
+        "size_mb": 0.0,
+        "reason": "实测仅含 1 行表头、0 行数据的空壳 Excel 表",
+        "samples": [
+          "08_office_web_tabular_formats/excel_xlsx/Fab_FDC_UCI_SECOM_Sensor_Analytics.xlsx"
+        ]
+      },
+      "en_wikipedia_crawl_drift": {
+        "count": 900,
+        "size_mb": 7.08,
+        "reason": "英文维基爬虫漂移噪音较多（含算法/网卡/生物公司等），精选 54 篇核心条目已在 HTML 目录保留",
+        "samples": [
+          "05_fab_wikis_markdown/wikipedia_semiconductor_md/1-in-3-SAT.md",
+          "05_fab_wikis_markdown/wikipedia_semiconductor_md/2N107.md",
+          "05_fab_wikis_markdown/wikipedia_semiconductor_md/2N2222.md",
+          "05_fab_wikis_markdown/wikipedia_semiconductor_md/2N2907.md",
+          "05_fab_wikis_markdown/wikipedia_semiconductor_md/2N3055.md"
+        ]
+      },
+      "orphan_vqa_without_images": {
+        "count": 2,
+        "size_mb": 48.42,
+        "reason": "依赖晶圆图像的视觉 VQA 标注集，本地缺少配套 PNG 图像文件",
+        "samples": [
+          "08_office_web_tabular_formats/json_structured/HF_SemiFA_930_FailureAnalysis_val.jsonl",
+          "08_office_web_tabular_formats/json_structured/HF_WaferSAGE_Wafermap_VQA_train-00000-of-00001.jsonl"
+        ]
+      },
+      "osti_arxiv_research_tier2": {
+        "count": 81,
+        "size_mb": 347.53,
+        "reason": "OSTI 科研专项报告与 2026 量子/碳管等前沿物理预印本，偏科研非 28nm-55nm 晶圆产线设备排障",
+        "samples": [
+          "07_open_textbooks_and_manuals/OSTI_2020_1819546_Direct_metal_contacts_printing_on_4H-SiC_for_alpha_detec.pdf",
+          "07_open_textbooks_and_manuals/OSTI_2021_1874866_Synthesis_and_Fabrication_of_Single_Walled_Carbon_Nanotu.pdf",
+          "07_open_textbooks_and_manuals/OSTI_2022_2004487_Design_and_fabrication_of_multi-metal_patterned_target_a.pdf",
+          "07_open_textbooks_and_manuals/OSTI_2022_2004855_Low_Volume_High_Mix_R_D_and_High_Reliability_Production_.pdf",
+          "07_open_textbooks_and_manuals/OSTI_2022_2310926_A_Platform_Technology_for_High-throughput_Atomically_Pre.pdf"
+        ]
+      },
+      "patents_and_general_corpus_tier2": {
+        "count": 140,
+        "size_mb": 810.85,
+        "reason": "大规模专利法律文本与泛材料问答语料（810MB，无页码溯源，避免稀释设备排障召回）",
+        "samples": [
+          "04_semiconductor_text_corpus/electrical_electronics_ir/electrical_electronics_ir_part_001.txt",
+          "04_semiconductor_text_corpus/electrical_electronics_ir/electrical_electronics_ir_part_002.txt",
+          "04_semiconductor_text_corpus/electrical_electronics_ir/electrical_electronics_ir_part_003.txt",
+          "04_semiconductor_text_corpus/electrical_electronics_ir/electrical_electronics_ir_part_004.txt",
+          "04_semiconductor_text_corpus/electrical_electronics_ir/electrical_electronics_ir_part_005.txt"
+        ]
+      },
+      "photonic_ic_csv_offtopic": {
+        "count": 1,
+        "size_mb": 94.29,
+        "reason": "硅光芯片良率 CSV（94MB），不属于 28nm-55nm CMOS 产线设备排障知识库",
+        "samples": [
+          "08_office_web_tabular_formats/csv_fab_data/HF_Photonic_IC_Yield_photonic-integrated-circuit-yield.csv"
+        ]
+      },
+      "root_backup_duplicate": {
+        "count": 1,
+        "size_mb": 0.02,
+        "reason": "根目录冗余副本文件",
+        "samples": [
+          "README_DATA_CATALOG - 副本.md"
+        ]
+      },
+      "ucsb_wiki_staff_admin_obsolete": {
+        "count": 72,
+        "size_mb": 0.59,
+        "reason": "UCSB 实验室人员简介/行政计费/旧版废弃/内部通知页面",
+        "samples": [
+          "05_fab_wikis_markdown/ucsb_nanofab_wiki/Aidan_Hopkins.md",
+          "05_fab_wikis_markdown/ucsb_nanofab_wiki/Biljana_Stamenic.md",
+          "05_fab_wikis_markdown/ucsb_nanofab_wiki/Bill_Millerski.md",
+          "05_fab_wikis_markdown/ucsb_nanofab_wiki/Bill_Mitchell.md",
+          "05_fab_wikis_markdown/ucsb_nanofab_wiki/Brian_Lingg.md"
+        ]
+      },
+      "university_admin_web_md": {
+        "count": 26,
+        "size_mb": 0.1,
+        "reason": "高校实验室行政/门禁/招生说明网页且含编号重复抓取",
+        "samples": [
+          "02_fab_sops_and_processes/expanded_sops/cleanroom_md/penn_state_nanofab/018_Nanofabrication_Lab.md",
+          "02_fab_sops_and_processes/expanded_sops/cleanroom_md/penn_state_nanofab/019_Capabilities.md",
+          "02_fab_sops_and_processes/expanded_sops/cleanroom_md/penn_state_nanofab/020_Safety.md",
+          "02_fab_sops_and_processes/expanded_sops/cleanroom_md/penn_state_nanofab/021_Materials_Characterization_Lab.md",
+          "02_fab_sops_and_processes/expanded_sops/cleanroom_md/penn_state_nanofab/022_Equipment_Training.md"
+        ]
+      },
+      "wikibooks_offtopic_circuits_society": {
+        "count": 115,
+        "size_mb": 0.89,
+        "reason": "通用模拟数字电路/逻辑门/Verilog/纳米社会学等非晶圆制造设备词条",
+        "samples": [
+          "05_fab_wikis_markdown/cleanroom_process_md/wikibooks_en_A-level_Physics_Advancing_Physics_Semiconductors.md",
+          "05_fab_wikis_markdown/cleanroom_process_md/wikibooks_en_Analogue_Electronics.md",
+          "05_fab_wikis_markdown/cleanroom_process_md/wikibooks_en_Chip_Design_Made_Easy.md",
+          "05_fab_wikis_markdown/cleanroom_process_md/wikibooks_en_Circuit_Idea_How_the_Wilson_current_mirror_equalizes_the_currents.md",
+          "05_fab_wikis_markdown/cleanroom_process_md/wikibooks_en_Digital_Circuits_AND_gate.md"
+        ]
+      },
+      "zh_financial_brokerage_reports": {
+        "count": 5,
+        "size_mb": 19.58,
+        "reason": "上市公司/券商行业财务研报，偏商业估值而非产线工艺与设备排障规范",
+        "samples": [
+          "06_chinese_fab_knowledge/zh_fab_pdfs/13_中微公司_688012_半导体刻蚀与薄膜设备报告.pdf",
+          "06_chinese_fab_knowledge/zh_fab_pdfs/15_华海清科_688120_CMP化学机械抛光设备报告.pdf",
+          "06_chinese_fab_knowledge/zh_fab_pdfs/16_华虹公司_688347_特色工艺晶圆代工报告.pdf",
+          "06_chinese_fab_knowledge/zh_fab_pdfs/17_中芯国际_28nm与成熟先进制程晶圆代工报告.pdf",
+          "06_chinese_fab_knowledge/zh_fab_pdfs/24_广发证券_半导体热工艺氧化扩散与清洗设备深度研究.pdf"
+        ]
+      },
+      "zh_hf_finance_news_corrupt": {
+        "count": 1,
+        "size_mb": 0.77,
+        "reason": "实测为半导体销售额财经新闻问答且含截断残缺 anchor",
+        "samples": [
+          "06_chinese_fab_knowledge/zh_hf_datasets_txt/zh_hf_semiconductor_shard_001.txt"
+        ]
+      },
+      "zh_wikipedia_crawl_drift": {
+        "count": 30,
+        "size_mb": 0.36,
+        "reason": "中文维基爬虫漂移严重（含 2021年中国大陆/2024年/AUTOSAR 等），精选 31 篇核心条目已在 HTML 目录保留",
+        "samples": [
+          "06_chinese_fab_knowledge/zh_wikipedia_semi_md/130纳米制程.md",
+          "06_chinese_fab_knowledge/zh_wikipedia_semi_md/1988年内存芯片短缺.md",
+          "06_chinese_fab_knowledge/zh_wikipedia_semi_md/2.5D集成电路.md",
+          "06_chinese_fab_knowledge/zh_wikipedia_semi_md/2021年中国大陆.md",
+          "06_chinese_fab_knowledge/zh_wikipedia_semi_md/2024年.md"
+        ]
+      }
+    }
+  },
+  "validation_issues": [],
+  "duplicates_found_in_core": [],
+  "pruned_empty_dirs": [
+    "02_fab_sops_and_processes\\expanded_sops\\cleanroom_md\\penn_state_nanofab",
+    "02_fab_sops_and_processes\\expanded_sops\\cleanroom_md\\stanford_snf",
+    "02_fab_sops_and_processes\\expanded_sops\\cleanroom_md\\utah_nanofab",
+    "02_fab_sops_and_processes\\expanded_sops\\cleanroom_md",
+    "03_domain_textbooks_papers\\01_fdc_pdm_fault_diagnosis",
+    "03_domain_textbooks_papers\\02_wafer_defect_yield_metrology",
+    "03_domain_textbooks_papers\\03_lithography_opc_overlay",
+    "03_domain_textbooks_papers\\04_etching_plasma_chamber",
+    "03_domain_textbooks_papers\\05_cvd_ald_pvd_cmp",
+    "03_domain_textbooks_papers\\06_cmos_process_integration",
+    "03_domain_textbooks_papers\\09_reliability_fa_yield",
+    "03_domain_textbooks_papers\\10_ion_implant_rta_thermal",
+    "03_domain_textbooks_papers\\11_wet_clean_contamination_amc",
+    "03_domain_textbooks_papers\\12_metrology_cdsem_ocd_afm",
+    "03_domain_textbooks_papers\\13_beol_copper_lowk_electroplating",
+    "03_domain_textbooks_papers\\14_packaging_wat_cp_test",
+    "03_domain_textbooks_papers\\15_specialty_bcd_eflash_cis_sic",
+    "03_domain_textbooks_papers",
+    "04_semiconductor_text_corpus\\electrical_electronics_ir",
+    "04_semiconductor_text_corpus\\etch_ai_automation",
+    "04_semiconductor_text_corpus\\scirepeval_semiconductor_papers",
+    "04_semiconductor_text_corpus\\semiconductor_plasma_etch_lit",
+    "04_semiconductor_text_corpus\\semikong_qa_md",
+    "04_semiconductor_text_corpus\\uspto_patents_batch2_txt",
+    "04_semiconductor_text_corpus\\uspto_patents_batch3_md",
+    "04_semiconductor_text_corpus\\uspto_semiconductor_patents_txt",
+    "04_semiconductor_text_corpus",
+    "05_fab_wikis_markdown\\wikipedia_semiconductor_md",
+    "06_chinese_fab_knowledge\\zh_hf_datasets_txt",
+    "06_chinese_fab_knowledge\\zh_wikipedia_semi_md",
+    "07_open_textbooks_and_manuals",
+    "08_office_web_tabular_formats\\csv_fab_data",
+    "08_office_web_tabular_formats\\html_manuals\\ucsb_cleanroom_html"
+  ]
+}

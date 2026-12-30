@@ -1,0 +1,42 @@
+# Secrets & local environment
+.env
+*.env
+!.env.example
+*.pem
+*.key
+
+# Python & caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Raw corpora, weights & large outputs (hosted on Hugging Face Hub)
+data/
+data_archive_noncore/
+datasets/*.jsonl
+!configs/*.json
+local_work/
+merged/
+outputs/
+telemetry/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.npy
+*.zip
+*.tar.gz
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+PUBLISH_GUIDE.md
+
