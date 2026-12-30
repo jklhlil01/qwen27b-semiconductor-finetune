@@ -108,15 +108,28 @@ hf download jklhlil/semi-rag-qwen38-27b-workspace --repo-type dataset --local-di
 
 ## Dataset Inventory & Subset Configs
 
-| Config Name | Splits & Rows | File Path | Avg Chars (`P50 / Max`) | Core Purpose |
-| :--- | :--- | :--- | :---: | :--- |
-| **`sft`** *(default)* | `train`: 4,500<br>`validation`: 200 | `datasets/sft_train_4500.jsonl`<br>`datasets/sft_val_200.jsonl` | 5,304 (`4,628 / 13,571`)<br>5,046 (`4,700 / 13,030`) | **85% Semiconductor Fab RAG + 15% General STEM Replay**, 0 truncation at `cutoff_len=6144` |
-| **`dpo_pairs`** | `train`: 1,005<br>`validation`: 65 | `datasets/dpo_onpolicy_1200_swift_train.jsonl`<br>`datasets/dpo_onpolicy_1200_swift_val.jsonl` | 6,294 (`5,703 / 13,209`)<br>6,294 (`5,876 / 13,084`) | **5-Pool On-Policy DPO+RPO** preference pairs (`96.0%` SFT-native `chosen`, median len ratio `1.000`) |
-| **`dpo_mining_pool`** | `train`: 2,251 | `datasets/dpo_mining_inputs.jsonl` | 6,014 (`5,438 / 12,619`) | 100% Layer-A + Layer-B audited hard mining prompts (`0` SFT/Eval overlap) for SFT self-sampling |
-| **`eval_frozen_gold`** | `test`: 500 | `datasets/eval_frozen_500.jsonl` | 286 (`277 / 596`) | Hold-out gold answers, atomic facts, cross-tool blacklists & abstention labels (`A:199 / B:124 / C:102 / D:75`) |
-| **`eval_frozen_inputs`** | `test`: 500 | `datasets/eval_frozen_500_rag_inputs.jsonl` | 7,304 (`7,000 / 14,196`) | Untouched real full-KB (`29,513` chunks) Top-5 RAG XML inputs for fair cross-stage `T=0.0` evaluation |
-| **`quant_calib_128`** | `train`: 128 | `datasets/calib_128.jsonl` | 6,920 (`7,428 / 10,093`) | Stratified `rerank=True` long-context calibration set for W4A16 GPTQ (`calib_seq_len=4096`) |
-| **`vllm_bench_200`** | `test`: 200 | `datasets/vllm_bench_200.jsonl` | 6,704 (`6,364 / 12,644`) | Stratified `rerank=True` short/medium/long + answerable/refusal prompts for `c=1..32` vLLM stress testing |
+| Config | Splits & Rows | Avg Length | Purpose |
+| :--- | :--- | :---: | :--- |
+| **`sft`** *(default)* | `train`: 4,500 · `val`: 200 | ~5.3k chars | 85% Semiconductor Fab RAG + 15% General STEM Replay (`cutoff=6144`, 0 truncation) |
+| **`dpo_pairs`** | `train`: 1,005 · `val`: 65 | ~6.3k chars | 5-Pool On-Policy DPO+RPO pairs (`96.0%` SFT-native `chosen`, len ratio `1.000`) |
+| **`dpo_mining_pool`** | `train`: 2,251 | ~6.0k chars | 100% Layer-A + Layer-B audited hard mining prompts (`0` SFT/Eval overlap) |
+| **`eval_frozen_gold`** | `test`: 500 | ~286 chars | Hold-out gold answers, atomic facts & cross-tool blacklists (`A:199 / B:124 / C:102 / D:75`) |
+| **`eval_frozen_inputs`** | `test`: 500 | ~7.3k chars | Untouched real full-KB (`29,513` chunks) Top-5 RAG inputs for `T=0.0` evaluation |
+| **`quant_calib_128`** | `train`: 128 | ~6.9k chars | Stratified `rerank=True` calibration set for W4A16 GPTQ (`calib_seq_len=4096`) |
+| **`vllm_bench_200`** | `test`: 200 | ~6.7k chars | Stratified `rerank=True` long-prompt set for `c=1..32` vLLM concurrency benchmarking |
+
+<details>
+<summary>Exact file paths & detailed length percentiles (P50 / Max)</summary>
+
+- **`sft`**: `datasets/sft_train_4500.jsonl` (P50 `4,628` / Max `13,571`) & `datasets/sft_val_200.jsonl` (P50 `4,700` / Max `13,030`)
+- **`dpo_pairs`**: `datasets/dpo_onpolicy_1200_swift_train.jsonl` (P50 `5,703` / Max `13,209`) & `datasets/dpo_onpolicy_1200_swift_val.jsonl` (P50 `5,876` / Max `13,084`)
+- **`dpo_mining_pool`**: `datasets/dpo_mining_inputs.jsonl` (P50 `5,438` / Max `12,619`)
+- **`eval_frozen_gold`**: `datasets/eval_frozen_500.jsonl` (P50 `277` / Max `596`)
+- **`eval_frozen_inputs`**: `datasets/eval_frozen_500_rag_inputs.jsonl` (P50 `7,000` / Max `14,196`)
+- **`quant_calib_128`**: `datasets/calib_128.jsonl` (P50 `7,428` / Max `10,093`)
+- **`vllm_bench_200`**: `datasets/vllm_bench_200.jsonl` (P50 `6,364` / Max `12,644`)
+
+</details>
 
 ---
 
@@ -145,14 +158,14 @@ Every subset obeys four non-negotiable engineering principles: **(1) Physical Ze
 - **SFT Self-Sampling (`9,600` Real Rollouts) → 5-Pool Surgical Curation**:
   - **`96.0%`** (`1,027 / 1,070`) of `chosen` responses originate from **SFT's own distribution**, with **median `chosen/rejected` length ratio = `1.000`** (zero length bias):
 
-| Pool | Pairs | Share | Median Len Ratio | Targeted Industrial Failure Mode |
-| :--- | :---: | :---: | :---: | :--- |
-| **`Pool A1` (Pure On-Policy L1 Fails)** | 86 | 8.0% | `1.007` | Real SFT rollouts failing cross-tool, atomic-fact, citation, or refusal checks |
-| **`Pool A2` (Minimal-Edit Rescue)** | 43 | 4.0% | `1.014` | Hard queries where all SFT rollouts failed → minimal-edit critique & revise |
-| **`Pool B` (Self-Sampling Disagreement)** | 42 | 3.9% | `0.998` | Double-blind symmetric A/B judge catching SFT's adjacent-row/number contradictions |
-| **`Pool C` (Refusal Left Wall `B2`)** | 313 | 29.3% | `1.472` | Enforces strict first-sentence refusal on `C1–C4` traps (prevents fabrication) |
-| **`Pool D` (Minimal-Edit Laser Pairs)** | 533 | 49.8% | **`1.000`** | 88–95% identical to SFT's own correct output vs single-point P0 faults (adjacent table row swap, 10× magnitude/pin/thread flip, `[k+1]` ghost citation, cross-tool leak); designed for `rpo_alpha=0.25` |
-| **`Pool E` (Refusal Right Wall `B3`)** | 53 | 5.0% | `1.117` | Partial-answerable & messy tables that *must not* be refused (prevents cowardice) |
+| Pool | Pairs | Len Ratio | Targeted Industrial Failure Mode |
+| :--- | :---: | :---: | :--- |
+| **`Pool A1`** *(On-Policy Fails)* | 86 (8.0%) | `1.007` | Real SFT rollouts failing cross-tool, atomic-fact, citation, or refusal checks |
+| **`Pool A2`** *(Minimal-Edit Rescue)* | 43 (4.0%) | `1.014` | Hard queries where all SFT rollouts failed → minimal-edit critique & revise |
+| **`Pool B`** *(Disagreement)* | 42 (3.9%) | `0.998` | Double-blind symmetric A/B judge catching SFT's adjacent-row/number contradictions |
+| **`Pool C`** *(Refusal Left Wall)* | 313 (29.3%) | `1.472` | Enforces strict first-sentence refusal on `C1–C4` traps (prevents fabrication) |
+| **`Pool D`** *(Laser Micro-Errors)* | 533 (49.8%) | **`1.000`** | 88–95% identical to SFT's own output vs single-point P0 faults (adjacent row swap, 10× magnitude/pin/thread flip, `[k+1]` ghost citation, cross-tool leak); paired with `rpo_alpha=0.25` |
+| **`Pool E`** *(Refusal Right Wall)* | 53 (5.0%) | `1.117` | Partial-answerable & messy tables that *must not* be refused (prevents over-refusal) |
 
 All `1,070` pairs passed a **full-context zero-truncation L2 double-blind gate** (`chosen_pass == True AND rejected_has_real_error == True AND margin >= 4`).
 
